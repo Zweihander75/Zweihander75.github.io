@@ -1,198 +1,225 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ozono Express - Sanitización Ambiental</title>
-    <style>
-        :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131c2e;
-            --accent-cyan: #00d2ff;
-            --accent-blue: #0082ff;
-            --text-main: #ffffff;
-            --text-muted: #94a3b8;
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'Atelier | Accesorios y Arte Floral</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fondo floral real con efecto Parallax -->
+    <div class="floral-parallax-bg" aria-hidden="true"></div>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <!-- Barra de navegación lateral expandible/cerrable -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="logo">L'Atelier ✨</h2>
+        <button id="toggleBtn" class="toggle-btn" title="Alternar menú">☰</button>
+      </div>
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+      <nav>
+        <ul class="nav-list">
+          <li>
+            <a href="#inicio" class="nav-link active" data-action="home">
+              <span class="icon">🏡</span>
+              <span class="link-text">Inicio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" class="nav-link" data-category="todos">
+              <span class="icon">🛍️</span>
+              <span class="link-text">Todo el Catálogo</span>
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" class="nav-link" data-category="chokers">
+              <span class="icon">📿</span>
+              <span class="link-text">Chokers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" class="nav-link" data-category="tiaras">
+              <span class="icon">👑</span>
+              <span class="link-text">Tiaras y Tocados</span>
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" class="nav-link" data-category="flores">
+              <span class="icon">💐</span>
+              <span class="link-text">Arreglos Florales</span>
+            </a>
+          </li>
+          <li>
+            <a href="#catalogo" class="nav-link" data-category="otros">
+              <span class="icon">💍</span>
+              <span class="link-text">Aretes y Pulseras</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background-color: rgba(19, 28, 46, 0.8);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(0, 210, 255, 0.1);
-        }
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <header class="top-bar">
+        <span class="brand-tagline">Hecho a mano • Ediciones limitadas</span>
+        <button id="cartBtn" class="cart-btn">
+          🛒 Carrito (<span id="cartCount">0</span>)
+        </button>
+      </header>
 
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+      <!-- VISTA 1: TIENDA PRINCIPAL (INICIO + CATÁLOGO) -->
+      <div id="storeMainView">
+        <!-- SECCIÓN DE INICIO / PRESENTACIÓN DE MARCA -->
+        <section id="inicio" class="hero-section">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Atelier Artesanal</span>
+            <h1 class="hero-title">Detalles que cuentan una historia</h1>
+            <p class="hero-description">
+              En <strong>L'Atelier</strong> diseñamos chokers, tiaras botánicas y arreglos
+              florales preservados hechos completamente a mano. Cada pieza combina materiales
+              delicados y texturas naturales para acompañarte en ocasiones especiales o elevar
+              tu estilo diario.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalogo" class="btn-primary" id="exploreBtn">Explorar Catálogo</a>
+              <a href="#catalogo" class="btn-secondary" data-quick-filter="flores">
+                Ver Arte Floral
+              </a>
+            </div>
+          </div>
 
-        .logo-container h1 {
-            font-size: 1.5rem;
-            color: var(--accent-cyan);
-            letter-spacing: 1px;
-        }
+          <div class="hero-visual">
+            <div class="visual-card">
+              <span class="visual-emoji">👑🌸</span>
+              <p>Piezas únicas elaboradas bajo pedido y listas para envío</p>
+            </div>
+          </div>
+        </section>
 
-        nav a {
-            color: var(--text-main);
-            text-decoration: none;
-            margin-left: 2rem;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
+        <!-- Pilares de la marca -->
+        <section class="brand-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">👐</span>
+            <h4>100% Artesanal</h4>
+            <p>Ensamblado y tejido a mano con atención al mínimo detalle.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🌿</span>
+            <h4>Flores Preservadas</h4>
+            <p>Arreglos naturales tratados para conservar su belleza por años.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🎁</span>
+            <h4>Empaque de Regalo</h4>
+            <p>Cada pedido incluye presentación lista para obsequiar.</p>
+          </div>
+        </section>
 
-        nav a:hover {
-            color: var(--accent-cyan);
-        }
+        <!-- SECCIÓN DE CATÁLOGO -->
+        <section id="catalogo" class="catalog-section">
+          <div class="catalog-header">
+            <div>
+              <h2 class="section-title">Nuestro Catálogo</h2>
+              <p class="subtitle" id="catalogSubtitle">Mostrando todas las piezas disponibles</p>
+            </div>
+          </div>
 
-        .hero {
-            padding: 10rem 5% 5rem 5%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            background: radial-gradient(circle at center, rgba(0, 210, 255, 0.08) 0%, transparent 70%);
-        }
+          <!-- Las tarjetas se renderizan dinámicamente desde script.js -->
+          <div class="products-grid" id="productsGrid"></div>
+        </section>
+      </div>
 
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #ffffff 0%, var(--accent-cyan) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+      <!-- VISTA 2: PÁGINA DE DETALLE DE PRODUCTO (ESTILO AMAZON) -->
+      <section id="productDetailView" class="product-detail-view hidden">
+        <button id="backToCatalogBtn" class="back-btn">
+          ← Volver al catálogo
+        </button>
 
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 2rem;
-        }
+        <div class="amazon-layout">
+          <!-- Columna 1: Galería con miniaturas + Imagen principal -->
+          <div class="detail-gallery">
+            <div class="thumbnail-list" id="detailThumbnails"></div>
+            <div class="main-image-box">
+              <img id="detailMainImg" src="" alt="Vista principal del producto" />
+            </div>
+          </div>
 
-        .btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-            color: #000;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 4px 20px rgba(0, 210, 255, 0.4);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+          <!-- Columna 2: Título, reseñas, descripción y especificaciones -->
+          <div class="detail-info">
+            <span class="badge" id="detailCategory">Categoría</span>
+            <h1 class="detail-title" id="detailTitle">Nombre del Producto</h1>
+            
+            <div class="detail-rating">
+              <span class="stars" id="detailStars">★★★★★</span>
+              <span class="rating-count" id="detailReviews">(24 valoraciones de clientes)</span>
+            </div>
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.6);
-        }
+            <hr class="divider" />
 
-        .features {
-            padding: 5rem 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
+            <div class="detail-price-block">
+              <span class="price-label">Precio:</span>
+              <span class="detail-price" id="detailPrice">$0.00</span>
+              <span class="tax-note">Impuestos incluidos • Empaque de regalo incluido</span>
+            </div>
 
-        .card {
-            background-color: var(--card-bg);
-            padding: 2.5rem;
-            border-radius: 16px;
-            border: 1px solid rgba(0, 210, 255, 0.1);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
+            <hr class="divider" />
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-cyan);
-        }
+            <div class="detail-specs">
+              <h3>Sobre este artículo artesanal</h3>
+              <p id="detailDescription" class="detail-desc-text"></p>
+              <ul id="detailBullets" class="detail-bullets"></ul>
+            </div>
+          </div>
 
-        .card h3 {
-            color: var(--accent-cyan);
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-        }
+          <!-- Columna 3: Caja de compra (Buy Box estilo Amazon) -->
+          <aside class="buy-box">
+            <div class="buy-box-price" id="buyBoxPrice">$0.00</div>
+            <p class="shipping-info">🚚 <strong>Envío protegido</strong> a todo el país</p>
+            <p class="stock-status">✓ Disponible (Pieza hecha a mano)</p>
 
-        .card p {
-            color: var(--text-muted);
-        }
+            <div class="qty-selector">
+              <label for="detailQty">Cantidad:</label>
+              <select id="detailQty">
+                <option value="1">1 unidad</option>
+                <option value="2">2 unidades</option>
+                <option value="3">3 unidades</option>
+                <option value="4">4 unidades</option>
+                <option value="5">5 unidades</option>
+              </select>
+            </div>
 
-        footer {
-            text-align: center;
-            padding: 2rem;
-            background-color: var(--card-bg);
-            color: var(--text-muted);
-            border-top: 1px solid rgba(0, 210, 255, 0.1);
-        }
+            <button id="detailAddToCartBtn" class="btn-buy-cart">
+              Agregar al carrito
+            </button>
+            <button id="detailBuyNowBtn" class="btn-buy-now">
+              Comprar ahora
+            </button>
 
-        @media (max-width: 768px) {
-            .hero h2 {
-                font-size: 2.2rem;
-            }
-            nav {
-                display: none;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="logo-container">
-            <h1>OZONO EXPRESS</h1>
+            <div class="buy-box-meta">
+              <p><span>Vendido por:</span> <strong>L'Atelier Oficial</strong></p>
+              <p><span>Materiales:</span> <span id="detailMaterials">Seleccionados a mano</span></p>
+            </div>
+          </aside>
         </div>
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#beneficios">Beneficios</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
-    </header>
-
-    <main>
-        <section id="inicio" class="hero">
-            <h2>Purificación y Sanitización Ambiental Avanzada</h2>
-            <p>Elimina virus, bacterias y malos olores de forma rápida y profunda mediante la tecnología de ozono de última generación.</p>
-            <a href="#contacto" class="btn">Solicitar Servicio</a>
-        </section>
-
-        <section id="beneficios" class="features">
-            <div class="card">
-                <h3>Eliminación Total</h3>
-                <p>Destruye hasta el 99.9% de microorganismos patógenos, virus y bacterias presentes en el aire y superficies.</p>
-            </div>
-            <div class="card">
-                <h3>Acción Rápida</h3>
-                <p>Tratamientos express ideales para hogares, vehículos, oficinas y espacios comerciales sin interrumpir tus actividades.</p>
-            </div>
-            <div class="card">
-                <h3>100% Ecológico</h3>
-                <p>Un proceso de limpieza totalmente natural que no utiliza químicos agresivos ni deja residuos tóxicos en el ambiente.</p>
-            </div>
-        </section>
+      </section>
     </main>
 
-    <footer id="contacto">
-        <p>&copy; 2026 Ozono Express. Todos los derechos reservados. | Sanitización Profesional.</p>
-    </footer>
+    <!-- Panel lateral deslizable para el Carrito -->
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h2>Tu Carrito</h2>
+        <button id="closeCartBtn" class="close-cart">✕</button>
+      </div>
+      <ul class="cart-items" id="cartItems">
+        <li class="empty-msg">Tu carrito está vacío.</li>
+      </ul>
+      <div class="cart-footer">
+        <p class="cart-total">Total: $<span id="cartTotal">0.00</span></p>
+        <button id="checkoutBtn" class="checkout-btn">Finalizar Compra</button>
+      </div>
+    </div>
 
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
